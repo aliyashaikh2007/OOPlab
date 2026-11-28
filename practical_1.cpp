@@ -1,6 +1,6 @@
-
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 class Song
@@ -11,10 +11,8 @@ private:
     string artistName;
     string albumName;
     string genre;
-    float duration;
+    string duration;
     string playlist;
-    int playCount;
-    bool available;
 
 public:
 
@@ -22,19 +20,18 @@ public:
     Song()
     {
         songID = 0;
-        songTitle = "Not Set";
-        artistName = "Not Set";
-        albumName = "Not Set";
-        genre = "Not Set";
-        duration = 0;
-        playlist = "None";
-        playCount = 0;
-        available = true;
+        songTitle = "Unknown";
+        artistName = "Unknown";
+        albumName = "Unknown";
+        genre = "Unknown";
+        duration = "0:00";
+        playlist = "Unknown";
+
+        cout << "\n[Default Constructor Called]" << endl;
     }
 
     // Parameterized Constructor
-    Song(int id, string title, string artist,
-         string album, string g, float d)
+    Song(int id, string title, string artist, string album, string g, string d, string p)
     {
         songID = id;
         songTitle = title;
@@ -42,9 +39,9 @@ public:
         albumName = album;
         genre = g;
         duration = d;
-        playlist = "None";
-        playCount = 0;
-        available = true;
+        playlist = p;
+
+        cout << "\n[Parameterized Constructor Called]" << endl;
     }
 
     // Copy Constructor
@@ -57,22 +54,15 @@ public:
         genre = s.genre;
         duration = s.duration;
         playlist = s.playlist;
-        playCount = s.playCount;
-        available = s.available;
+
+        cout << "\n[Copy Constructor Called]" << endl;
     }
 
-    // Destructor
-    ~Song()
+    // Accept song details
+    void accept()
     {
-        cout << "\n   Song object destroyed: " << songTitle;
-    }
-
-    // Add Song Record
-    void addSong()
-    {
-        cout << "\nEnter Song ID: ";
+        cout << "Enter Song ID: ";
         cin >> songID;
-
         cin.ignore();
 
         cout << "Enter Song Title: ";
@@ -87,256 +77,73 @@ public:
         cout << "Enter Genre: ";
         getline(cin, genre);
 
-        cout << "Enter Duration (minutes): ";
-        cin >> duration;
+        cout << "Enter Duration: ";
+        getline(cin, duration);
 
-        playlist = "None";
-        playCount = 0;
-        available = true;
-
-        cout << "\nSong added successfully!\n";
-    }
-
-    // Display Song Details
-    void displaySong()
-    {
-        cout << "\n----- SONG DETAILS -----\n";
-        cout << "Song ID      : " << songID << endl;
-        cout << "Song Title   : " << songTitle << endl;
-        cout << "Artist Name  : " << artistName << endl;
-        cout << "Album Name   : " << albumName << endl;
-        cout << "Genre        : " << genre << endl;
-        cout << "Duration     : " << duration << " minutes" << endl;
-        cout << "Playlist     : " << playlist << endl;
-        cout << "Play Count   : " << playCount << endl;
-        cout << "Availability : " << (available ? "Available" : "Restricted") << endl;
-    }
-
-    // Play Song
-    void playSong()
-    {
-        if (available)
-        {
-            playCount++;
-            cout << "\nPlaying: " << songTitle << endl;
-            cout << "Total Plays: " << playCount << endl;
-        }
-        else
-        {
-            cout << "\nSong is restricted and cannot be played!\n";
-        }
-    }
-
-    // Add Song to Playlist
-    void addToPlaylist()
-    {
-        cin.ignore();
-
-        cout << "Enter Playlist Name: ";
+        cout << "Enter Playlist/Category: ";
         getline(cin, playlist);
-
-        cout << "\nSong added to playlist successfully!\n";
     }
 
-    // Remove Song from Playlist
-    void removeFromPlaylist()
+    // Display song details
+    void display()
     {
-        playlist = "None";
-        cout << "\nSong removed from playlist!\n";
+        cout << "Song ID           : " << songID << endl;
+        cout << "Song Title        : " << songTitle << endl;
+        cout << "Artist Name       : " << artistName << endl;
+        cout << "Album Name        : " << albumName << endl;
+        cout << "Genre             : " << genre << endl;
+        cout << "Duration          : " << duration << endl;
+        cout << "Playlist/Category : " << playlist << endl;
     }
 
-    // Check Availability and Statistics
-    void showStatistics()
+    // Destructor
+    ~Song()
     {
-        cout << "\n----- SONG STATISTICS -----\n";
-        cout << "Song Title   : " << songTitle << endl;
-        cout << "Availability : " << (available ? "Available" : "Restricted") << endl;
-        cout << "Total Plays  : " << playCount << endl;
-        cout << "Playlist     : " << playlist << endl;
-    }
-
-    // Change Availability
-    void changeAvailability()
-    {
-        available = !available;
-
-        cout << "\nAvailability changed to: " << (available ? "Available" : "Restricted") << endl;
-    }
-
-    // Getter for Song ID
-    int getID()
-    {
-        return songID;
+        cout << "[Destructor Called - Song Object Destroyed]" << endl;
     }
 };
 
 int main()
 {
-    Song songs[50];
-    int count = 0;
-    int choice, id, i;
-    
-    do
-    {
-        cout << "\n\n===== ONLINE MUSIC MANAGEMENT SYSTEM =====";
-        cout << "\n1. Add New Song";
-        cout << "\n2. Display Song Details";
-        cout << "\n3. Play a Song";
-        cout << "\n4. Add Song to Playlist";
-        cout << "\n5. Remove Song from Playlist";
-        cout << "\n6. View Availability and Statistics";
-        cout << "\n7. Change Song Availability";
-        cout << "\n8. Demonstrate Copy Constructor";
-        cout << "\n9. Exit";
+    cout << "========================================" << endl;
+    cout << "     ONLINE MUSIC MANAGEMENT SYSTEM" << endl;
+    cout << "========================================" << endl;
 
-        cout << "\n\nEnter your choice: ";
-        cin >> choice;
+    // 1. Default Constructor
+    cout << "\n1. CREATING OBJECT USING DEFAULT CONSTRUCTOR" << endl;
 
-        switch (choice)
-        {
-            case 1:
-                if (count < 50)
-                {
-                    songs[count].addSong();
-                    count++;
-                }
-                else
-                {
-                    cout << "\nDatabase is full!";
-                }
-                break;
+    Song song1;
 
-            case 2:
-                cout << "\nEnter Song ID: ";
-                cin >> id;
+    cout << "\n-----Initial Song Details for song 1-----" << endl;
+    song1.display();
 
-                for (i = 0; i < count; i++)
-                {
-                    if (songs[i].getID() == id)
-                    {
-                        songs[i].displaySong();
-                        break;
-                    }
-                }
- 
-                if (i == count)
-                    cout << "\nSong not found!";
-                break;
+    // Accept user details
+    cout << "\nEnter details for updating Song 1" << endl;
+    song1.accept();
 
-            case 3:
-                cout << "\nEnter Song ID: ";
-                cin >> id;
+    cout << "\nupdated details of Song 1\n";
+    song1.display();
 
-                for (i = 0; i < count; i++)
-                {
-                    if (songs[i].getID() == id)
-                    {
-                        songs[i].playSong();
-                        break;
-                    }
-                }
+    // 2. Parameterized Constructor
+    cout << "\n\n2. CREATING OBJECT USING PARAMETERIZED CONSTRUCTOR" << endl;
 
-                if (i == count)
-                    cout << "\nSong not found!";
-                break;
+    Song song2(101, "Perfect", "Ed Sheeran", "Divine", "Pop", "4:23", "Romantic"); //Song song2=Song(101, "Perfect", "Ed Sheeran", "Divine", "Pop", "4:23", "Romantic");
 
-            case 4:
-                cout << "\nEnter Song ID: ";
-                cin >> id;
+    cout << "\nDetails of song 2\n";
+    song2.display();
 
-                for (i = 0; i < count; i++)
-                {
-                    if (songs[i].getID() == id)
-                    {
-                        songs[i].addToPlaylist();
-                        break;
-                    }
-                }
+    // 3. Copy Constructor
+    cout << "\n\n3. CREATING OBJECT USING COPY CONSTRUCTOR" << endl;
 
-                if (i == count)
-                    cout << "\nSong not found!";
-                break;
+    Song song3(song2); //Song song2 = Song(song1);  	//Song song2 = song1;     //Song song2; song2=song1;
 
-            case 5:
-                cout << "\nEnter Song ID: ";
-                cin >> id;
+    cout << "\nDetails of song 3\n";
+    song3.display();
 
-                for (i = 0; i < count; i++)
-                {
-                    if (songs[i].getID() == id)
-                    {
-                        songs[i].removeFromPlaylist();
-                        break;
-                    }
-                }
-
-                if (i == count)
-                    cout << "\nSong not found!";
-                break;
-
-            case 6:
-                cout << "\nEnter Song ID: ";
-                cin >> id;
-
-                for (i = 0; i < count; i++)
-                {
-                    if (songs[i].getID() == id)
-                    {
-                        songs[i].showStatistics();
-                        break;
-                    }
-                }
-
-                if (i == count)
-                    cout << "\nSong not found!";
-                break;
-
-            case 7:
-                cout << "\nEnter Song ID: ";
-                cin >> id;
-
-                for (i = 0; i < count; i++)
-                {
-                    if (songs[i].getID() == id)
-                    {
-                        songs[i].changeAvailability();
-                        break;
-                    }
-                }
-
-                if (i == count)
-                    cout << "\nSong not found!";
-                break;
-
-            case 8:
-                cout << "\nEnter Song ID: ";
-                cin >> id;
-
-                for (i = 0; i < count; i++)
-                {
-                    if (songs[i].getID() == id)
-                    {
-                        Song copySong(songs[i]);
-
-                        cout << "\nCopy Constructor Demonstration:";
-                        copySong.displaySong();
-                        break;
-                    }
-                }
-
-                if (i == count)
-                    cout << "\nSong not found!";
-                break;
-
-            case 9:
-                cout << "\nExiting Music Management System...";
-                break;
-
-            default:
-                cout << "\nInvalid Choice!";
-        }
-
-    } while (choice != 9);
+    cout << "\n\n========================================" << endl;
+    cout << "Program Ending..." << endl;
+    cout << "Destructors will now be called." << endl;
+    cout << "========================================" << endl;
 
     return 0;
-}
+} 
